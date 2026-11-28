@@ -7,10 +7,33 @@ A single-binary CPU scheduling simulator with a web GUI, REST API and SQLite his
 **Extras:** animated Gantt chart, compare-all view, CSV export, saved runs in SQLite
 
 ## Run
+
+### 1. Terminal / CLI Mode (Gantt Chart & Metric Table)
 ```bash
-go mod tidy          # first time only
-go run .             # http://127.0.0.1:8080
+# Run with sample processes
+go run . -sample -algo fcfs
+go run . -sample -algo sjf
+go run . -sample -algo rr -q 2
+go run . -sample -algo priority
+
+# Compare all algorithms in terminal
+go run . -sample -compare
+
+# Custom processes (PID:AT:BT:Priority) & CSV export
+go run . -procs "P1:0:5:2,P2:1:3:1,P3:2:8:4" -algo rr -q 2 -csv result.csv
+
+# Interactive CLI mode
+go run . -cli
+```
+
+### 2. Web GUI Mode
+```bash
+go run .             # Opens server at http://127.0.0.1:8080
 go run . -addr :9000 -db my.db
+```
+
+### 3. Tests
+```bash
 go test ./...
 ```
 The SQLite driver (`mattn/go-sqlite3`) needs a C compiler (gcc / MinGW-w64 on Windows).

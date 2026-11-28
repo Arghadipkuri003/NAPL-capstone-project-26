@@ -154,9 +154,24 @@ func (s *server) del(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
-	addr := flag.String("addr", "127.0.0.1:8080", "listen address")
+	addr := flag.String("addr", "127.0.0.1:8080", "listen address for web server")
 	dbPath := flag.String("db", "simulator.db", "SQLite database file")
+	cliMode := flag.Bool("cli", false, "run in terminal/CLI mode")
+	algo := flag.String("algo", "", "algorithm: fcfs, sjf, srtf, rr, priority, priority_p")
+	quantum := flag.Int("q", 2, "time quantum for Round Robin")
+	procs := flag.String("procs", "", "comma-separated processes (e.g. 'P1:0:5:1,P2:1:3:2')")
+	sample := flag.Bool("sample", false, "run CLI with built-in sample processes")
+	compareAll := flag.Bool("compare", false, "compare all algorithms in terminal")
+	csvPath := flag.String("csv", "", "export results to CSV file path (CLI mode)")
 	flag.Parse()
+
+	// If CLI flags are set, run in terminal mode without starting HTTP server
+	if *cliMode || *algo != "" || *sample || *compareAll || *procs != "" || *csvPath != "" {
+		if err := runCLI(*algo, *quantum, *procs, *sample, *compareAll, *csvPath); err != nil {
+			log.Fatalf("CLI error: %v", err)
+		}
+		return
+	}
 
 	db, err := store.Open(*dbPath)
 	if err != nil {

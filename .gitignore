@@ -25,3 +25,4 @@ Thumbs.db
 
 # Temp directory created by build
 {scheduler,store,web}/
+
